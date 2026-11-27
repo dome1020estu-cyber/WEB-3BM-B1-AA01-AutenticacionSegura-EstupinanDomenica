@@ -1,0 +1,48 @@
+﻿@model AutenticacionSeguraWeb_AA01.Data.ApplicationUser
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-badge">Área personal</span>
+                <h2 class="h4 fw-bold mb-1">Mi perfil</h2>
+                <p class="text-muted small mb-0">Información de tu cuenta y opciones de seguridad.</p>
+            </div>
+
+            @if (TempData["StatusMessage"] is string msg)
+            {
+                <div class="alert alert-success small">@msg</div>
+            }
+
+            <div class="p-3 rounded-3 mb-4" style="background-color: #F8FAFC; border: 1px solid var(--border-soft);">
+                <div class="mb-2">
+                    <span class="text-muted small d-block">Nombre completo</span>
+                    <strong>@Model.NombreCompleto</strong>
+                </div>
+                <div class="mb-2">
+                    <span class="text-muted small d-block">Correo electrónico</span>
+                    <strong>@Model.Email</strong>
+                </div>
+                <div>
+                    <span class="text-muted small d-block">Estado de la cuenta</span>
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">Activa</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactiva</span>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-action="ChangePassword" class="btn btn-accent">Cambiar contraseña</a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</div>

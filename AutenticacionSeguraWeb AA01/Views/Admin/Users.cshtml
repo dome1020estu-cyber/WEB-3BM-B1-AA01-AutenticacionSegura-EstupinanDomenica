@@ -1,0 +1,84 @@
+﻿@model List<AutenticacionSeguraWeb_AA01.Services.UserAdminItem>
+@{
+    ViewData["Title"] = "Administración de usuarios";
+}
+
+<div class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+        <div>
+            <span class="auth-badge">Panel de control</span>
+            <h2 class="h4 fw-bold mb-0">Administración de usuarios</h2>
+        </div>
+        <span class="text-muted small">Total de cuentas: @Model.Count</span>
+    </div>
+
+    @if (TempData["StatusMessage"] is string okMsg)
+    {
+        <div class="alert alert-success">@okMsg</div>
+    }
+    @if (TempData["ErrorMessage"] is string errMsg)
+    {
+        <div class="alert alert-danger">@errMsg</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@u.NombreCompleto</td>
+                        <td>@u.Email</td>
+                        <td>
+                            @if (u.RolActual == "Administrador")
+                            {
+                                <span class="badge badge-role-admin">Administrador</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-role-client">Cliente</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.Activo)
+                            {
+                                <span class="badge bg-success">Habilitada</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Deshabilitada</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-controller="Admin" asp-action="ChangeRole" method="post" class="d-inline">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <select name="newRole" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="Cliente" selected="@(u.RolActual == "Cliente")">Cliente</option>
+                                    <option value="Administrador" selected="@(u.RolActual == "Administrador")">Administrador</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Guardar rol</button>
+                            </form>
+
+                            <form asp-controller="Admin" asp-action="ToggleActive" method="post" class="d-inline ms-2">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <input type="hidden" name="activo" value="@(!u.Activo ? "true" : "false")" />
+                                <button type="submit" class="btn btn-sm @(u.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                                    @(u.Activo ? "Deshabilitar" : "Habilitar")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

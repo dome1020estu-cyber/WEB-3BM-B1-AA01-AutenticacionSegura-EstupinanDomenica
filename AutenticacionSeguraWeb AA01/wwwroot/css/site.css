@@ -1,0 +1,116 @@
+:root {
+    --bg-dark: #12151A;
+    --bg-steel: #1E242D;
+    --bg-page: #F1F4F8;
+    --bg-card: #FFFFFF;
+    --ink-main: #14181F;
+    --ink-muted: #525C6A;
+    --brake-red: #D93829;
+    --brake-red-dark: #B02619;
+    --tach-amber: #F59E0B;
+    --tach-amber-dark: #D97706;
+    --border-soft: #DCE2EA;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Barra superior estilo tablero/taller */
+.navbar-custom {
+    background: linear-gradient(90deg, var(--bg-dark) 0%, var(--bg-steel) 100%);
+    border-bottom: 3px solid var(--brake-red);
+    padding: 0.7rem 1rem;
+}
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link,
+    .navbar-custom .btn-link {
+        color: #F8FAFC !important;
+        font-weight: 500;
+    }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .btn-link:hover {
+            color: var(--tach-amber) !important;
+        }
+
+/* Hero principal de taller automotriz */
+.hero-auto {
+    background: radial-gradient(circle at top right, rgba(217, 56, 41, 0.25), transparent 55%), linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-steel) 65%, #2A1618 100%);
+    color: #F8FAFC;
+    border-radius: 18px;
+    padding: 3rem 2rem;
+    box-shadow: 0 14px 30px rgba(18, 21, 26, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.badge-lime {
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+}
+
+/* Tarjetas y tablas */
+.card,
+.table,
+.service-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(18, 21, 26, 0.06);
+}
+
+.service-card {
+    padding: 1.5rem;
+    height: 100%;
+    border-top: 4px solid var(--brake-red);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(18, 21, 26, 0.12);
+    }
+
+.btn-primary {
+    background-color: var(--brake-red);
+    border-color: var(--brake-red);
+    font-weight: 600;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--brake-red-dark);
+        border-color: var(--brake-red-dark);
+    }
+
+.btn-accent {
+    background-color: var(--tach-amber);
+    border-color: var(--tach-amber);
+    color: #12151A;
+    font-weight: 700;
+}
+
+    .btn-accent:hover {
+        background-color: var(--tach-amber-dark);
+        border-color: var(--tach-amber-dark);
+        color: #12151A;
+    }
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brake-red);
+    box-shadow: 0 0 0 0.2rem rgba(217, 56, 41, 0.18);
+}
+
+footer.footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-soft) !important;
+    color: var(--ink-muted) !important;
+}

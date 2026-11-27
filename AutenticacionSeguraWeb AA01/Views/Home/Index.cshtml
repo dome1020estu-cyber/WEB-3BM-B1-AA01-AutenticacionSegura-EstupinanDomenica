@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<!-- HERO PRINCIPAL -->
+<section class="p-4 p-md-5 rounded-4 mb-4 text-white shadow" style="background: linear-gradient(135deg, #161B22 0%, #262F3A 100%); border-left: 6px solid #D92B2B;">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge text-uppercase fw-bold mb-3 px-3 py-2" style="background-color: #F59E0B; color: #161B22; letter-spacing: 0.5px;">
+                <i class="bi bi-wrench-adjustable-circle me-1"></i> Servicio Automotriz Integral
+            </span>
+            <h1 class="display-5 fw-bold mb-3">Precisión mecánica y confianza en cada kilómetro</h1>
+            <p class="lead mb-4" style="color: #CBD5E1; font-size: 1.1rem;">
+                En <strong>Apex MotorWorks</strong> combinamos diagnóstico computarizado de última generación con técnicos certificados para mantener tu vehículo seguro, eficiente y siempre listo para la ruta.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Profile" asp-action="Index" class="btn btn-warning fw-bold px-4 py-2 text-dark">
+                        <i class="bi bi-person-badge me-1"></i> Ir a mi perfil
+                    </a>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Admin" asp-action="Users" class="btn btn-outline-light px-4 py-2">
+                            <i class="bi bi-people me-1"></i> Panel de usuarios
+                        </a>
+                    }
+                }
+                else
+                {
+                    <a asp-controller="Auth" asp-action="Login" class="btn btn-warning fw-bold px-4 py-2 text-dark">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar al portal
+                    </a>
+                    <a asp-controller="Auth" asp-action="Register" class="btn btn-outline-light px-4 py-2">
+                        <i class="bi bi-person-plus me-1"></i> Registrarme como cliente
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="p-4 rounded-4" style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);">
+                <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: #F59E0B;">
+                    <i class="bi bi-clock-history"></i> Horarios y Atención Directa
+                </h5>
+                <ul class="list-unstyled small mb-3" style="color: #E2E8F0;">
+                    <li class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+                        <span>Lunes a Viernes</span>
+                        <strong>08:00 – 18:00</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+                        <span>Sábados</span>
+                        <strong>08:30 – 13:30</strong>
+                    </li>
+                    <li class="d-flex justify-content-between pt-2">
+                        <span>Emergencias en ruta</span>
+                        <span class="badge bg-danger">24/7 Soporte</span>
+                    </li>
+                </ul>
+                <div class="small" style="color: #94A3B8;">
+                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> Av. Industrial y Los Shyris, Nave 4 · Quito
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BARRA DE MÉTRICAS -->
+<section class="row g-3 mb-5 text-center">
+    <div class="col-6 col-md-3">
+        <div class="bg-white p-3 rounded-3 shadow-sm border">
+            <div class="h3 fw-bold text-dark mb-0">+12</div>
+            <div class="text-muted small">Años de experiencia</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white p-3 rounded-3 shadow-sm border">
+            <div class="h3 fw-bold text-danger mb-0">4,800+</div>
+            <div class="text-muted small">Vehículos atendidos</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white p-3 rounded-3 shadow-sm border">
+            <div class="h3 fw-bold text-dark mb-0">100%</div>
+            <div class="text-muted small">Repuestos garantizados</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="bg-white p-3 rounded-3 shadow-sm border">
+            <div class="h3 fw-bold text-warning mb-0">4.9 ★</div>
+            <div class="text-muted small">Satisfacción de clientes</div>
+        </div>
+    </div>
+</section>
+
+<!-- NUESTROS SERVICIOS -->
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+        <div>
+            <span class="text-danger fw-bold small text-uppercase">Especialidades</span>
+            <h2 class="h3 fw-bold mb-0">Nuestros servicios técnicos</h2>
+        </div>
+        <p class="text-muted small mb-0">Atención multimarca para vehículos livianos, SUV y flotas corporativas.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="bg-white p-4 rounded-4 shadow-sm border h-100 d-flex flex-column">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; background-color: #FEF2F2; color: #D92B2B;">
+                    <i class="bi bi-cpu fs-4"></i>
+                </div>
+                <h3 class="h5 fw-bold">Diagnóstico Electrónico</h3>
+                <p class="text-muted small flex-grow-1 mb-0">
+                    Escaneo computarizado multimarca, lectura de sensores OBD-II, inyección electrónica y calibración de módulos.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="bg-white p-4 rounded-4 shadow-sm border h-100 d-flex flex-column">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; background-color: #FFFBEB; color: #D97706;">
+                    <i class="bi bi-droplet-half fs-4"></i>
+                </div>
+                <h3 class="h5 fw-bold">Mantenimiento Preventivo</h3>
+                <p class="text-muted small flex-grow-1 mb-0">
+                    Cambio de aceite sintético, filtros de aire/combustible, revisión de fluidos y mantenimiento por kilometraje.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="bg-white p-4 rounded-4 shadow-sm border h-100 d-flex flex-column">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; background-color: #FEF2F2; color: #D92B2B;">
+                    <i class="bi bi-disc fs-4"></i>
+                </div>
+                <h3 class="h5 fw-bold">Frenos y Suspensión</h3>
+                <p class="text-muted small flex-grow-1 mb-0">
+                    Cambio de pastillas y discos, rectificación, amortiguadores, alineación 3D y balanceo computarizado.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="bg-white p-4 rounded-4 shadow-sm border h-100 d-flex flex-column">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; background-color: #FFFBEB; color: #D97706;">
+                    <i class="bi bi-shield-check fs-4"></i>
+                </div>
+                <h3 class="h5 fw-bold">Portal Digital de Clientes</h3>
+                <p class="text-muted small flex-grow-1 mb-0">
+                    Gestión segura de tu cuenta personal, control de credenciales y acceso exclusivo para propietarios registrados.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESO DE TRABAJO -->
+<section class="bg-white p-4 p-md-5 rounded-4 shadow-sm border mb-4">
+    <div class="text-center mb-4">
+        <span class="text-danger fw-bold small text-uppercase">Transparencia total</span>
+        <h2 class="h4 fw-bold">¿Cómo trabajamos en Apex MotorWorks?</h2>
+    </div>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="fw-bold text-danger fs-4 mb-1">01</div>
+            <h4 class="h6 fw-bold">Recepción e Inspección</h4>
+            <p class="text-muted small mb-0">Evaluamos el estado general del vehículo y registramos tus requerimientos técnicos.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="fw-bold text-warning fs-4 mb-1">02</div>
+            <h4 class="h6 fw-bold">Presupuesto Claro</h4>
+            <p class="text-muted small mb-0">Te informamos exactamente qué repuestos y mano de obra se necesitan antes de intervenir.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="fw-bold text-dark fs-4 mb-1">03</div>
+            <h4 class="h6 fw-bold">Entrega Garantizada</h4>
+            <p class="text-muted small mb-0">Realizamos pruebas de ruta y calidad para entregarte el vehículo en óptimas condiciones.</p>
+        </div>
+    </div>
+</section>

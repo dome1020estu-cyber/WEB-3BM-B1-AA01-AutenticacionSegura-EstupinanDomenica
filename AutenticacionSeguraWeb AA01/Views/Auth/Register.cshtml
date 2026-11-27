@@ -1,0 +1,55 @@
+﻿@model AutenticacionSeguraWeb_AA01.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registro de Cliente";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-badge">Nueva cuenta</span>
+                <h2 class="h4 fw-bold mb-1">Registro de cuenta</h2>
+                <p class="text-muted small mb-0">Crea tu cuenta de cliente para acceder al portal.</p>
+            </div>
+
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreCompleto" class="form-label fw-semibold"></label>
+                    <input asp-for="NombreCompleto" class="form-control" placeholder="Tu nombre completo" />
+                    <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                    <input asp-for="Password" class="form-control" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" placeholder="••••••••" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Registrarse</button>
+
+                <div class="text-center mt-3 pt-3 border-top">
+                    <span class="text-muted small">¿Ya tienes una cuenta?</span>
+                    <a asp-action="Login" class="small fw-semibold text-decoration-none ms-1">Iniciar sesión</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
